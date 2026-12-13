@@ -69,22 +69,31 @@ export const saveMessage=async (req,res) => {
     }
 }
 
-export const getMessages=async (req,res) => {
+export const createGetMessagesHandler = ({ ConversationModel = Conversation, MessageModel = Message } = {}) => async (req, res) => {
     try {
-        const userId=req.headers["x-user-id"]
-        const conversation=await Conversation.exists({
-            _id:req.params.conversationId,
+        const userId = req.headers["x-user-id"]
+        if (typeof userId !== "string" || !userId) {
+            return res.status(401).json({ message: "Authentication is required." })
+        }
+
+        const conversation = await ConversationModel.exists({
+            _id: req.params.conversationId,
             userId
         })
-        if(!conversation){
-            return res.status(404).json({message:"Conversation not found"})
+
+        if (!conversation) {
+            return res.status(404).json({ message: "Conversation not found." })
         }
-        const messages=await Message.find({
-            conversationId:req.params.conversationId   
-        })
-        return res.status(200).json(messages)
+
+        const messages = await MessageModel.find({
+            conversationId: req.params.conversationId
+        }).sort({ createdAt: 1, _id: 1 })
+
+        return res.status(200).json(Array.isArray(messages) ? messages : [])
     } catch (error) {
-        return res.status(500).json({message:`get messages error ${error}`})
+        console.error("get messages failed", error)
+        return res.status(500).json({ message: "Unable to retrieve conversation messages." })
     }
 }
 
+export const getMessages = createGetMessagesHandler()
