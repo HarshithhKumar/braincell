@@ -1,0 +1,360 @@
+{
+  "generatedAt": "2026-12-13T08:52:59.597Z",
+  "dataset": "evaluation/sample-dataset.json",
+  "evaluationMethod": {
+    "dense": "Local 192-dimensional FNV token feature-hashing vectors with cosine similarity; not Gemini embeddings.",
+    "keyword": "Local token-overlap retrieval; production keyword retrieval uses MongoDB $text.",
+    "reranking": "Deterministic token-overlap reranker; set RAG_EVAL_RERANKER=llm to use the configured pdf-rag LLM.",
+    "chunking": "Production chunking functions with local hashed-token vectors injected for semantic boundaries."
+  },
+  "topK": 4,
+  "documentCount": 4,
+  "queryCount": 4,
+  "metrics": {
+    "fixed": {
+      "dense": {
+        "beforeReranking": {
+          "retrievalHitRate": 1,
+          "precisionAtK": 0.25,
+          "recallAtK": 1,
+          "meanReciprocalRank": 1,
+          "sourceDocumentCoverage": 1,
+          "k": 4,
+          "queryCount": 4
+        },
+        "afterReranking": {
+          "retrievalHitRate": 1,
+          "precisionAtK": 0.25,
+          "recallAtK": 1,
+          "meanReciprocalRank": 1,
+          "sourceDocumentCoverage": 1,
+          "k": 4,
+          "queryCount": 4
+        },
+        "perQuery": [
+          {
+            "queryId": "q-orchid-light",
+            "beforeReranking": [
+              "orchid-care",
+              "compost"
+            ],
+            "afterReranking": [
+              "orchid-care",
+              "compost"
+            ],
+            "relevantDocumentIds": [
+              "orchid-care"
+            ]
+          },
+          {
+            "queryId": "q-rain-drinking",
+            "beforeReranking": [
+              "rainwater",
+              "orchid-care",
+              "mars-rover"
+            ],
+            "afterReranking": [
+              "rainwater",
+              "mars-rover",
+              "orchid-care"
+            ],
+            "relevantDocumentIds": [
+              "rainwater"
+            ]
+          },
+          {
+            "queryId": "q-compost-ratio",
+            "beforeReranking": [
+              "compost",
+              "rainwater",
+              "orchid-care"
+            ],
+            "afterReranking": [
+              "compost",
+              "rainwater",
+              "orchid-care"
+            ],
+            "relevantDocumentIds": [
+              "compost"
+            ]
+          },
+          {
+            "queryId": "q-rover-relay",
+            "beforeReranking": [
+              "mars-rover",
+              "compost",
+              "orchid-care"
+            ],
+            "afterReranking": [
+              "mars-rover",
+              "compost",
+              "orchid-care"
+            ],
+            "relevantDocumentIds": [
+              "mars-rover"
+            ]
+          }
+        ]
+      },
+      "hybrid": {
+        "beforeReranking": {
+          "retrievalHitRate": 1,
+          "precisionAtK": 0.25,
+          "recallAtK": 1,
+          "meanReciprocalRank": 1,
+          "sourceDocumentCoverage": 1,
+          "k": 4,
+          "queryCount": 4
+        },
+        "afterReranking": {
+          "retrievalHitRate": 1,
+          "precisionAtK": 0.25,
+          "recallAtK": 1,
+          "meanReciprocalRank": 1,
+          "sourceDocumentCoverage": 1,
+          "k": 4,
+          "queryCount": 4
+        },
+        "perQuery": [
+          {
+            "queryId": "q-orchid-light",
+            "beforeReranking": [
+              "orchid-care",
+              "compost",
+              "rainwater"
+            ],
+            "afterReranking": [
+              "orchid-care",
+              "rainwater",
+              "compost"
+            ],
+            "relevantDocumentIds": [
+              "orchid-care"
+            ]
+          },
+          {
+            "queryId": "q-rain-drinking",
+            "beforeReranking": [
+              "rainwater",
+              "mars-rover",
+              "orchid-care"
+            ],
+            "afterReranking": [
+              "rainwater",
+              "mars-rover",
+              "orchid-care",
+              "compost"
+            ],
+            "relevantDocumentIds": [
+              "rainwater"
+            ]
+          },
+          {
+            "queryId": "q-compost-ratio",
+            "beforeReranking": [
+              "compost",
+              "rainwater",
+              "orchid-care"
+            ],
+            "afterReranking": [
+              "compost",
+              "rainwater",
+              "mars-rover"
+            ],
+            "relevantDocumentIds": [
+              "compost"
+            ]
+          },
+          {
+            "queryId": "q-rover-relay",
+            "beforeReranking": [
+              "mars-rover",
+              "compost",
+              "rainwater"
+            ],
+            "afterReranking": [
+              "mars-rover",
+              "rainwater",
+              "compost"
+            ],
+            "relevantDocumentIds": [
+              "mars-rover"
+            ]
+          }
+        ]
+      }
+    },
+    "semantic": {
+      "dense": {
+        "beforeReranking": {
+          "retrievalHitRate": 1,
+          "precisionAtK": 0.25,
+          "recallAtK": 1,
+          "meanReciprocalRank": 0.875,
+          "sourceDocumentCoverage": 1,
+          "k": 4,
+          "queryCount": 4
+        },
+        "afterReranking": {
+          "retrievalHitRate": 1,
+          "precisionAtK": 0.25,
+          "recallAtK": 1,
+          "meanReciprocalRank": 1,
+          "sourceDocumentCoverage": 1,
+          "k": 4,
+          "queryCount": 4
+        },
+        "perQuery": [
+          {
+            "queryId": "q-orchid-light",
+            "beforeReranking": [
+              "orchid-care",
+              "compost"
+            ],
+            "afterReranking": [
+              "orchid-care",
+              "compost"
+            ],
+            "relevantDocumentIds": [
+              "orchid-care"
+            ]
+          },
+          {
+            "queryId": "q-rain-drinking",
+            "beforeReranking": [
+              "rainwater",
+              "compost",
+              "mars-rover",
+              "orchid-care"
+            ],
+            "afterReranking": [
+              "rainwater",
+              "compost",
+              "mars-rover",
+              "orchid-care"
+            ],
+            "relevantDocumentIds": [
+              "rainwater"
+            ]
+          },
+          {
+            "queryId": "q-compost-ratio",
+            "beforeReranking": [
+              "orchid-care",
+              "compost"
+            ],
+            "afterReranking": [
+              "compost",
+              "orchid-care"
+            ],
+            "relevantDocumentIds": [
+              "compost"
+            ]
+          },
+          {
+            "queryId": "q-rover-relay",
+            "beforeReranking": [
+              "mars-rover",
+              "compost",
+              "orchid-care"
+            ],
+            "afterReranking": [
+              "mars-rover",
+              "compost",
+              "orchid-care"
+            ],
+            "relevantDocumentIds": [
+              "mars-rover"
+            ]
+          }
+        ]
+      },
+      "hybrid": {
+        "beforeReranking": {
+          "retrievalHitRate": 1,
+          "precisionAtK": 0.25,
+          "recallAtK": 1,
+          "meanReciprocalRank": 1,
+          "sourceDocumentCoverage": 1,
+          "k": 4,
+          "queryCount": 4
+        },
+        "afterReranking": {
+          "retrievalHitRate": 1,
+          "precisionAtK": 0.25,
+          "recallAtK": 1,
+          "meanReciprocalRank": 1,
+          "sourceDocumentCoverage": 1,
+          "k": 4,
+          "queryCount": 4
+        },
+        "perQuery": [
+          {
+            "queryId": "q-orchid-light",
+            "beforeReranking": [
+              "orchid-care",
+              "compost"
+            ],
+            "afterReranking": [
+              "orchid-care",
+              "compost"
+            ],
+            "relevantDocumentIds": [
+              "orchid-care"
+            ]
+          },
+          {
+            "queryId": "q-rain-drinking",
+            "beforeReranking": [
+              "rainwater",
+              "compost",
+              "mars-rover"
+            ],
+            "afterReranking": [
+              "rainwater",
+              "compost",
+              "mars-rover"
+            ],
+            "relevantDocumentIds": [
+              "rainwater"
+            ]
+          },
+          {
+            "queryId": "q-compost-ratio",
+            "beforeReranking": [
+              "compost",
+              "orchid-care"
+            ],
+            "afterReranking": [
+              "compost",
+              "rainwater"
+            ],
+            "relevantDocumentIds": [
+              "compost"
+            ]
+          },
+          {
+            "queryId": "q-rover-relay",
+            "beforeReranking": [
+              "mars-rover",
+              "compost",
+              "rainwater"
+            ],
+            "afterReranking": [
+              "mars-rover",
+              "rainwater",
+              "compost"
+            ],
+            "relevantDocumentIds": [
+              "mars-rover"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "faithfulness": {
+    "method": "LLM-as-judge (set RAG_EVAL_FAITHFULNESS=llm-judge to enable)",
+    "status": "not configured"
+  }
+}

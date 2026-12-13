@@ -1,0 +1,82 @@
+{
+  "documents": [
+    {
+      "documentId": "orchid-care",
+      "filename": "orchid-care.pdf",
+      "pages": [
+        {
+          "pageNumber": 1,
+          "text": "Orchid care guide. Most indoor orchids grow best in bright, indirect light. Direct midday sun can scorch leaves. Water an orchid when its potting medium is nearly dry, usually every seven to ten days in a warm room. Empty the saucer after watering so roots do not sit in standing water."
+        },
+        {
+          "pageNumber": 2,
+          "text": "Orchids prefer humidity between forty and sixty percent. Improve humidity with a nearby water tray, but keep the pot above the waterline. Use a balanced orchid fertilizer at half strength every two weeks during active growth."
+        }
+      ]
+    },
+    {
+      "documentId": "rainwater",
+      "filename": "rainwater-basics.pdf",
+      "pages": [
+        {
+          "pageNumber": 1,
+          "text": "A rain barrel collects roof runoff for later garden use. Place a screened barrel beneath a downspout, keep it covered to reduce mosquitoes, and use an overflow hose directed away from foundations. Water collected from roofs is suitable for ornamental plants but should not be assumed safe to drink."
+        },
+        {
+          "pageNumber": 2,
+          "text": "A first-flush diverter sends the initial roof runoff away from the storage barrel. This reduces leaves, dust, and bird droppings entering the stored water. Clean screens and inspect the barrel inlet at the start of each rainy season."
+        }
+      ]
+    },
+    {
+      "documentId": "compost",
+      "filename": "home-composting.pdf",
+      "pages": [
+        {
+          "pageNumber": 1,
+          "text": "A home compost pile needs a balance of green nitrogen-rich materials and brown carbon-rich materials. Vegetable scraps and fresh grass are greens. Dry leaves and shredded cardboard are browns. A practical starting ratio is about two parts browns to one part greens by volume."
+        },
+        {
+          "pageNumber": 2,
+          "text": "Turn a compost pile every one or two weeks to introduce oxygen. If the pile smells sour or becomes soggy, mix in dry browns. Finished compost is dark, crumbly, and has an earthy smell."
+        }
+      ]
+    },
+    {
+      "documentId": "mars-rover",
+      "filename": "mars-rover-notes.pdf",
+      "pages": [
+        {
+          "pageNumber": 1,
+          "text": "Mars rovers use cameras and spectrometers to study rocks and soil. Scientists compare mineral patterns to understand whether ancient environments could have supported microbial life. Rover teams plan routes from images and measurements sent back to Earth."
+        },
+        {
+          "pageNumber": 2,
+          "text": "A rover's wheels and onboard instruments are designed for rough terrain and long periods without direct human control. The rover records observations and sends selected data through relay orbiters to Earth."
+        }
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "queryId": "q-orchid-light",
+      "query": "What kind of light should an indoor orchid receive?",
+      "relevantDocumentIds": ["orchid-care"]
+    },
+    {
+      "queryId": "q-rain-drinking",
+      "query": "Can roof-collected rainwater be assumed safe to drink?",
+      "relevantDocumentIds": ["rainwater"]
+    },
+    {
+      "queryId": "q-compost-ratio",
+      "query": "What starting ratio of brown to green material is recommended for compost?",
+      "relevantDocumentIds": ["compost"]
+    },
+    {
+      "queryId": "q-rover-relay",
+      "query": "How does a Mars rover send observations back to Earth?",
+      "relevantDocumentIds": ["mars-rover"]
+    }
+  ]
+}

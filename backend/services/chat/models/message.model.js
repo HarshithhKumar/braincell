@@ -17,6 +17,16 @@ const artifactSchema=new mongoose.Schema({
     _id:false
 })
 
+const sourceSchema=new mongoose.Schema({
+    citationId:String,
+    documentId:String,
+    filename:String,
+    pageNumbers:[Number],
+    passage:String
+},{
+    _id:false
+})
+
 
 const messageSchema=new mongoose.Schema({
     conversationId:{
@@ -29,7 +39,8 @@ const messageSchema=new mongoose.Schema({
     },
     content:String,
     images:[String],
-    artifacts:[artifactSchema]
+    artifacts:[artifactSchema],
+    sources:[sourceSchema]
 
 },{
     timestamps:true

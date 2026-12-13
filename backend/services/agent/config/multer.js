@@ -1,6 +1,8 @@
 import fs from "fs"
 import path from "path"
+import { randomUUID } from "node:crypto"
 import multer from "multer"
+import { ragConfig } from "./rag.js"
 const uploadDir = path.resolve("./temp")
 
 if (!fs.existsSync(uploadDir)) {
@@ -13,7 +15,7 @@ const storage = multer.diskStorage({
     }
     ,
     filename(req, file, cb) {
-        cb(null, `${Date.now}-${file.originalname}`)
+        cb(null, `${randomUUID()}${path.extname(file.originalname).toLowerCase()}`)
     },
 })
 
@@ -33,5 +35,23 @@ const fileFilter = (req, file, cb) => {
 export default  multer({
     storage, fileFilter, limits: {
         fileSize: 20 * 1024 * 1024
+    }
+})
+
+export const documentUpload=multer({
+    storage,
+    fileFilter(req,file,cb){
+        if(file.mimetype==="application/pdf"){
+            cb(null,true)
+        }else{
+            const error=new Error("Only PDF files are allowed.")
+            error.status=400
+            error.data={message:error.message}
+            cb(error)
+        }
+    },
+    limits:{
+        fileSize:20*1024*1024,
+        files:ragConfig.maxFilesPerUpload
     }
 })

@@ -97,7 +97,7 @@ app.use("/api/auth",(req,res,next)=>{
     return next()
 },authProxy)
 app.use("/api/chat",protect,proxyWithHeader(process.env.CHAT_SERVICE))
-app.use("/api/agent",protect,async (req,res,next)=>{
+const enforceAgentAccess=async (req,res,next)=>{
     if(!req.user.isGuest) return next()
 
     try {
@@ -119,7 +119,30 @@ app.use("/api/agent",protect,async (req,res,next)=>{
         console.error("guest usage limit error",error)
         return res.status(500).json({message:"Unable to verify guest usage limit"})
     }
-},proxyWithHeader(process.env.AGENT_SERVICE))
+}
+const agentRouter=express.Router()
+agentRouter.post(
+    "/chat",
+    protect,
+    enforceAgentAccess,
+    proxyWithHeader(process.env.AGENT_SERVICE,{
+        limit:process.env.AGENT_CHAT_UPLOAD_LIMIT || "25mb"
+    })
+)
+agentRouter.post(
+    "/documents",
+    protect,
+    enforceAgentAccess,
+    proxyWithHeader(process.env.AGENT_SERVICE,{
+        limit:process.env.AGENT_DOCUMENT_UPLOAD_LIMIT || "105mb"
+    })
+)
+agentRouter.use(
+    protect,
+    enforceAgentAccess,
+    proxyWithHeader(process.env.AGENT_SERVICE)
+)
+app.use("/api/agent",agentRouter)
 app.use("/api/billing",protect,requireRegisteredUser,proxyWithHeader(process.env.BILLING_SERVICE))
 app.get("/api/me",protect,getCurrentUser)
 app.get("/",(req,res)=>{

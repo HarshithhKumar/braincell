@@ -35,7 +35,8 @@ export const agent = async (req, res, next) => {
                 role: "assistant",
                 content: result?.aiResponse,
                 images: result?.images,
-                artifacts: result?.artifacts
+                artifacts: result?.artifacts,
+                sources: result?.sources
             },
             { headers: chatServiceHeaders }
         )
@@ -43,7 +44,8 @@ export const agent = async (req, res, next) => {
         return res.status(200).json({
             answer: result?.aiResponse,
             images: result?.images,
-            artifacts: result?.artifacts
+            artifacts: result?.artifacts,
+            sources: result?.sources
         })
     } catch (error) {
         return next(error)

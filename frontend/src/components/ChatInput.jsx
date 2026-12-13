@@ -1,4 +1,4 @@
-import { Code2, FileText, Globe, ImageIcon, MessageSquare, Mic, MicOff, Paperclip, Presentation, Send, X, Zap } from 'lucide-react'
+import { BookOpen, Code2, FileText, Globe, ImageIcon, MessageSquare, Mic, MicOff, Paperclip, Presentation, Send, X, Zap } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import sendMessage from '../features/sendMessage'
 import { useDispatch, useSelector } from 'react-redux'
@@ -6,6 +6,8 @@ import { addMessage, setArtifacts, setDraftPrompt, setIsLoading, setMessages } f
 import { createConversation } from '../features/createConversation'
 import { addConversation, setConvTitle, setSelectedConversation } from '../redux/conversationSlice'
 import { updateConversation } from '../features/updateConversation'
+import { queryDocuments, saveConversationMessage } from '../features/knowledgeBase'
+import KnowledgeBasePanel from './KnowledgeBasePanel'
 import { useRef } from 'react'
 
 
@@ -103,6 +105,31 @@ function ChatInput() {
       }
 
       const formData = new FormData()
+      if (selectedAgent === "Knowledge Base") {
+        dispatch(setArtifacts([]))
+        dispatch(addMessage({ role: "user", content: prompt, images: [] }))
+        setValue("")
+        dispatch(setDraftPrompt(""))
+        await saveConversationMessage({
+          conversationId: conversation._id,
+          role: "user",
+          content: prompt
+        })
+        const result = await queryDocuments(prompt)
+        const assistantMessage = await saveConversationMessage({
+          conversationId: conversation._id,
+          role: "assistant",
+          content: result.answer,
+          sources: result.sources
+        })
+        dispatch(addMessage({
+          role: "assistant",
+          content: result.answer,
+          sources: assistantMessage.sources || result.sources || []
+        }))
+        return
+      }
+
       formData.append("prompt", prompt)
       formData.append("conversationId", conversation._id)
       formData.append("agent", selectedAgent.toLowerCase())
@@ -116,7 +143,7 @@ function ChatInput() {
       setSelectedFile(null)
       if (fileRef.current) fileRef.current.value = ""
       dispatch(setArtifacts(data.artifacts || []))
-      dispatch(addMessage({ role: "assistant", content: data.answer, images: data.images || [] }))
+      dispatch(addMessage({ role: "assistant", content: data.answer, images: data.images || [], sources: data.sources || [] }))
     } catch (error) {
       console.error("message send failed", error)
       setSendError(error.response?.data?.message || error.message || "Unable to send your message.")
@@ -166,6 +193,11 @@ function ChatInput() {
       id: "search",
       icon: Globe,
       label: "Search"
+    },
+    {
+      id: "knowledge-base",
+      icon: BookOpen,
+      label: "Knowledge Base"
     }
 
   ]
@@ -182,7 +214,13 @@ function ChatInput() {
               <button
                 type="button"
                 aria-pressed={isActive}
-                onClick={() => setSelectedAgent(agent.label)}
+                onClick={() => {
+                  setSelectedAgent(agent.label)
+                  if (agent.label === "Knowledge Base") {
+                    setSelectedFile(null)
+                    if (fileRef.current) fileRef.current.value = ""
+                  }
+                }}
                 className={`
             flex-shrink-0
             cursor-pointer
@@ -218,8 +256,10 @@ function ChatInput() {
           })}
         </div>
 
+        {selectedAgent==="Knowledge Base" && <KnowledgeBasePanel/>}
+
         {
-          selectedFile && <div className='my-3'>
+          selectedFile && selectedAgent!=="Knowledge Base" && <div className='my-3'>
 
             <div className='inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2'>
               {

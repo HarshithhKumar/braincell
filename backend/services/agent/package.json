@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "nodemon index.js",
     "start": "node index.js",
-    "test": "node --test"
+    "test": "node --test",
+    "evaluate:rag": "node scripts/evaluate-rag.js"
   },
   "keywords": [],
   "author": "",
