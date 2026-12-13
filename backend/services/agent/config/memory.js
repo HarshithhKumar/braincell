@@ -3,7 +3,7 @@ import { getMessages } from "../utils/getMessages.js"
 
 const getMemoryKey = (conversationId, userId) => `messages:${userId}:${conversationId}`
 
-export const getMemory = async (conversationId, userId, dependencies = {}) => {
+export const getMemory = async (conversationId, userId, currentPrompt, dependencies = {}) => {
     if (!conversationId || !userId) {
         throw new Error("A user and conversation are required to load memory.")
     }
@@ -25,9 +25,17 @@ export const getMemory = async (conversationId, userId, dependencies = {}) => {
         await cache.del(key)
     }
 
-    const messages = await loadMessages(conversationId, userId)
+    let messages = await loadMessages(conversationId, userId)
     if (!Array.isArray(messages)) {
         throw new Error("Conversation history must be an array.")
+    }
+
+    // The agent controller persists the current user message before invoking
+    // LangGraph. Remove that pending message from a cache-miss history because
+    // chatAgent appends the current prompt to the model input itself.
+    const lastMessage = messages[messages.length - 1]
+    if (currentPrompt && lastMessage?.role === "user" && lastMessage.content === currentPrompt) {
+        messages = messages.slice(0, -1)
     }
 
     await cache.set(key, JSON.stringify(messages), "EX", 24 * 60 * 60)
