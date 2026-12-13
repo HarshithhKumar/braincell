@@ -14,7 +14,7 @@ export const chatAgent = async (state, dependencies = {}) => {
     try {
         await enforceLimit(state.userId, "chat")
         const llm = await resolveModel("chat")
-        const history = await loadMemory(state.conversationId, state.userId)
+        const history = await loadMemory(state.conversationId, state.userId, state.prompt)
 
         if (!Array.isArray(history)) {
             throw new ConversationHistoryError("Conversation history is unavailable. Please retry.", {
