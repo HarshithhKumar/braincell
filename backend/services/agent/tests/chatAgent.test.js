@@ -7,7 +7,7 @@ process.env.GOOGLE_API_KEY ||= "test-key"
 process.env.OPENROUTER_API_KEY ||= "test-key"
 process.env.REDIS_URL ||= "redis://127.0.0.1:6379"
 
-const redis = (await import("../../shared/redis/redis.js")).default
+const redis = (await import("../../../shared/redis/redis.js")).default
 const { chatAgent } = await import("../agents/chat.agent.js")
 
 after(() => {
