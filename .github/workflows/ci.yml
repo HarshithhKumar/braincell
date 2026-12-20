@@ -1,0 +1,189 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - v2.0-development
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  backend-agent:
+    name: Backend Agent
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend/services/agent
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/services/agent/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Run offline RAG evaluation
+        run: |
+          rm -f evaluation/benchmark-results.json evaluation/benchmark-report.md
+          npm run evaluate:rag
+
+      - name: Check JavaScript syntax
+        run: |
+          find . -type f -name '*.js' -not -path './node_modules/*' -print0 \
+            | xargs -0 -r -n1 node --check
+
+      - name: Upload RAG evaluation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rag-evaluation
+          path: |
+            backend/services/agent/evaluation/benchmark-results.json
+            backend/services/agent/evaluation/benchmark-report.md
+          if-no-files-found: warn
+
+  backend-chat:
+    name: Backend Chat
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend/services/chat
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/services/chat/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+  backend-rag-integration:
+    name: Backend RAG Integration
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:8.0
+        ports:
+          - 27017:27017
+      qdrant:
+        image: qdrant/qdrant:v1.18.3
+        ports:
+          - 6333:6333
+    defaults:
+      run:
+        working-directory: backend/services/agent
+    env:
+      RAG_IT_MONGO_HOST: 127.0.0.1
+      RAG_IT_MONGO_PORT: 27017
+      RAG_IT_QDRANT_URL: http://127.0.0.1:6333
+      RAG_IT_STARTUP_TIMEOUT_MS: 60000
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/services/agent/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Wait for MongoDB and Qdrant readiness
+        run: |
+          node --input-type=module <<'NODE'
+          import mongoose from "mongoose"
+
+          const timeoutMs = Number(process.env.RAG_IT_STARTUP_TIMEOUT_MS)
+          const mongoUri = `mongodb://${process.env.RAG_IT_MONGO_HOST}:${process.env.RAG_IT_MONGO_PORT}/admin`
+          const qdrantUrl = new URL(process.env.RAG_IT_QDRANT_URL)
+          const pause = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds))
+
+          const waitFor = async (name, check) => {
+            const deadline = Date.now() + timeoutMs
+            let lastError
+            while (Date.now() < deadline) {
+              try {
+                await check()
+                console.log(`${name} is ready`)
+                return
+              } catch (error) {
+                lastError = error
+                await pause(500)
+              }
+            }
+            throw new Error(`${name} did not become ready within ${timeoutMs}ms: ${lastError?.message}`)
+          }
+
+          await Promise.all([
+            waitFor("MongoDB", async () => {
+              try {
+                await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 1500 })
+                await mongoose.connection.db.admin().command({ ping: 1 })
+              } finally {
+                await mongoose.disconnect().catch(() => {})
+              }
+            }),
+            waitFor("Qdrant", async () => {
+              const response = await fetch(`${qdrantUrl.origin}/readyz`, {
+                signal: AbortSignal.timeout(1500)
+              })
+              if (!response.ok) {
+                throw new Error(`readiness returned HTTP ${response.status}`)
+              }
+            })
+          ])
+          NODE
+
+      - name: Run real MongoDB and Qdrant integration tests
+        run: npm run test:integration
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Build production frontend
+        run: npm run build

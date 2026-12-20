@@ -1,16 +1,18 @@
 {
+  "datasetId": "braincell-rag-curated-v1",
+  "license": "Original self-contained sample content written for this benchmark; no private uploads or third-party source text.",
   "documents": [
     {
-      "documentId": "orchid-care",
-      "filename": "orchid-care.pdf",
+      "documentId": "urban-gardening",
+      "filename": "urban-gardening.pdf",
       "pages": [
         {
           "pageNumber": 1,
-          "text": "Orchid care guide. Most indoor orchids grow best in bright, indirect light. Direct midday sun can scorch leaves. Water an orchid when its potting medium is nearly dry, usually every seven to ten days in a warm room. Empty the saucer after watering so roots do not sit in standing water."
+          "text": "Container vegetables need pots with drainage holes and a growing mix made for containers. Place tomatoes and peppers where they receive at least six hours of direct sun. Leafy greens tolerate partial shade. Water when the top few centimetres of mix feel dry, and water slowly until excess drains from the pot."
         },
         {
           "pageNumber": 2,
-          "text": "Orchids prefer humidity between forty and sixty percent. Improve humidity with a nearby water tray, but keep the pot above the waterline. Use a balanced orchid fertilizer at half strength every two weeks during active growth."
+          "text": "A 20-litre container is a useful minimum for one full-sized tomato plant. Feed fruiting vegetables with a balanced soluble fertilizer according to its label. Rotate pots weekly when light comes from one direction so plants grow evenly. Never leave a container standing in a full saucer."
         }
       ]
     },
@@ -20,11 +22,11 @@
       "pages": [
         {
           "pageNumber": 1,
-          "text": "A rain barrel collects roof runoff for later garden use. Place a screened barrel beneath a downspout, keep it covered to reduce mosquitoes, and use an overflow hose directed away from foundations. Water collected from roofs is suitable for ornamental plants but should not be assumed safe to drink."
+          "text": "A rain barrel collects roof runoff for later garden use. Place a screened barrel beneath a downspout, keep it covered to reduce mosquitoes, and direct its overflow hose away from building foundations. Roof-collected water is suitable for ornamental plants but should not be assumed safe to drink."
         },
         {
           "pageNumber": 2,
-          "text": "A first-flush diverter sends the initial roof runoff away from the storage barrel. This reduces leaves, dust, and bird droppings entering the stored water. Clean screens and inspect the barrel inlet at the start of each rainy season."
+          "text": "A first-flush diverter sends the initial roof runoff away from the storage barrel, reducing leaves, dust, and bird droppings in stored water. Clean inlet screens and inspect the barrel at the start of each rainy season. A secure lid and screened openings help keep insects and debris out."
         }
       ]
     },
@@ -34,49 +36,196 @@
       "pages": [
         {
           "pageNumber": 1,
-          "text": "A home compost pile needs a balance of green nitrogen-rich materials and brown carbon-rich materials. Vegetable scraps and fresh grass are greens. Dry leaves and shredded cardboard are browns. A practical starting ratio is about two parts browns to one part greens by volume."
+          "text": "A home compost pile needs green nitrogen-rich materials and brown carbon-rich materials. Vegetable scraps and fresh grass are greens; dry leaves and shredded cardboard are browns. A practical starting ratio is about two parts browns to one part greens by volume. Avoid adding meat, dairy, or oily food scraps to a simple backyard pile."
         },
         {
           "pageNumber": 2,
-          "text": "Turn a compost pile every one or two weeks to introduce oxygen. If the pile smells sour or becomes soggy, mix in dry browns. Finished compost is dark, crumbly, and has an earthy smell."
+          "text": "Turn a compost pile every one or two weeks to introduce oxygen. If it smells sour or becomes soggy, mix in dry browns. Finished compost is dark, crumbly, and has an earthy smell. Keep the pile damp like a wrung-out sponge rather than waterlogged."
         }
       ]
     },
     {
-      "documentId": "mars-rover",
+      "documentId": "home-energy",
+      "filename": "home-energy-notes.pdf",
+      "pages": [
+        {
+          "pageNumber": 1,
+          "text": "A programmable thermostat can reduce heating and cooling when a home is empty or residents are asleep. In a heating season, lowering the set point by several degrees for eight hours can save energy. Seal gaps around doors and windows with suitable weatherstripping to reduce drafts."
+        },
+        {
+          "pageNumber": 2,
+          "text": "LED lamps use less electricity than incandescent lamps for similar light output and generally last longer. Unplugging a charger that is not in use has little effect compared with reducing heating or cooling demand, but switching off unused lights is a simple habit. Compare appliance energy labels before replacing equipment."
+        }
+      ]
+    },
+    {
+      "documentId": "bicycle-maintenance",
+      "filename": "bicycle-maintenance.pdf",
+      "pages": [
+        {
+          "pageNumber": 1,
+          "text": "Before a bicycle ride, check that both brakes engage firmly and that the tires are inflated within the pressure range printed on the tire sidewall. A quick wheel spin can reveal rubbing brakes or a visibly bent wheel. Do not ride if a brake cable is frayed or a brake does not stop the wheel."
+        },
+        {
+          "pageNumber": 2,
+          "text": "Clean a bicycle chain with a rag and apply a small amount of bicycle chain lubricant to the rollers. Wipe away excess lubricant so it does not collect grit. A dry, clean chain often runs more quietly than a dirty, over-lubricated one. Check chain wear using a suitable chain-wear gauge."
+        }
+      ]
+    },
+    {
+      "documentId": "mars-rovers",
       "filename": "mars-rover-notes.pdf",
       "pages": [
         {
           "pageNumber": 1,
-          "text": "Mars rovers use cameras and spectrometers to study rocks and soil. Scientists compare mineral patterns to understand whether ancient environments could have supported microbial life. Rover teams plan routes from images and measurements sent back to Earth."
+          "text": "Mars rovers use cameras and spectrometers to study rocks and soil. Scientists compare mineral patterns to investigate whether ancient environments could have supported microbial life. Rover teams plan routes from images and measurements sent back to Earth."
         },
         {
           "pageNumber": 2,
-          "text": "A rover's wheels and onboard instruments are designed for rough terrain and long periods without direct human control. The rover records observations and sends selected data through relay orbiters to Earth."
+          "text": "A rover records observations and sends selected data through relay orbiters to Earth. Its wheels and onboard instruments are designed for rough terrain and long periods without direct human control. The rover can store observations until a communications opportunity is available."
+        }
+      ]
+    },
+    {
+      "documentId": "coastal-wetlands",
+      "filename": "coastal-wetlands.pdf",
+      "pages": [
+        {
+          "pageNumber": 1,
+          "text": "Coastal wetlands include salt marshes and mangrove forests that provide habitat for fish, birds, and invertebrates. Wetland plants slow some incoming water and trap sediment. The amount of coastal protection depends on wetland width, plant condition, water depth, and storm characteristics."
+        },
+        {
+          "pageNumber": 2,
+          "text": "Wetland restoration projects may reconnect tidal channels, remove barriers, or replant native vegetation. Monitoring should record water levels, plant survival, and changes in sediment over time. A restoration site needs locally appropriate native species and long-term maintenance."
+        }
+      ]
+    },
+    {
+      "documentId": "pollinator-gardens",
+      "filename": "pollinator-garden-guide.pdf",
+      "pages": [
+        {
+          "pageNumber": 1,
+          "text": "A pollinator garden can support bees and butterflies by offering a sequence of flowering plants across the growing season. Choose plant species suited to local soil and climate, and include several flower shapes and colours. A shallow water source with landing stones can help insects drink safely."
+        },
+        {
+          "pageNumber": 2,
+          "text": "Avoid broad-spectrum pesticide use while flowers are open and pollinators are active. Leave some hollow stems and patches of bare soil where local bee species may nest. Native plants are often useful choices, but garden suitability depends on the local region and site conditions."
+        }
+      ]
+    },
+    {
+      "documentId": "food-storage",
+      "filename": "food-storage-basics.pdf",
+      "pages": [
+        {
+          "pageNumber": 1,
+          "text": "Keep a refrigerator at or below 4 degrees Celsius and a freezer at or below minus 18 degrees Celsius. Use a refrigerator thermometer to check the temperature rather than relying only on its dial. Refrigerate perishable food promptly, and use shallow containers to help leftovers cool evenly."
+        },
+        {
+          "pageNumber": 2,
+          "text": "Store raw meat in a sealed container on a lower refrigerator shelf so it cannot drip onto ready-to-eat food. Label leftovers with the date and follow reliable food-safety guidance for storage times. When in doubt about the safety of a perishable food, discard it instead of tasting it."
+        }
+      ]
+    },
+    {
+      "documentId": "solar-basics",
+      "filename": "solar-energy-basics.pdf",
+      "pages": [
+        {
+          "pageNumber": 1,
+          "text": "A photovoltaic panel converts sunlight into direct-current electricity. An inverter converts that electricity into alternating current used by many household circuits. Panel output varies with sunlight, shading, orientation, temperature, and system design."
+        },
+        {
+          "pageNumber": 2,
+          "text": "A grid-connected solar system may export surplus electricity when local rules and the utility connection allow it. A battery can store some generated energy for later use, but storage adds equipment and cost. A qualified installer should assess the roof, electrical system, permits, and local interconnection requirements."
+        }
+      ]
+    },
+    {
+      "documentId": "sleep-habits",
+      "filename": "sleep-habits-guide.pdf",
+      "pages": [
+        {
+          "pageNumber": 1,
+          "text": "A consistent sleep and wake schedule helps establish a regular daily rhythm. A quiet, dark, and comfortably cool bedroom can support sleep. Bright light in the evening and stimulating activities close to bedtime may make it harder for some people to wind down."
+        },
+        {
+          "pageNumber": 2,
+          "text": "Caffeine can interfere with sleep, especially when consumed later in the day, though sensitivity varies between people. A relaxing pre-sleep routine may include reading or gentle stretching. Persistent sleep difficulties or severe daytime sleepiness should be discussed with a qualified health professional."
+        }
+      ]
+    },
+    {
+      "documentId": "water-cycle",
+      "filename": "water-cycle-notes.pdf",
+      "pages": [
+        {
+          "pageNumber": 1,
+          "text": "The water cycle describes movement of water among the atmosphere, land, oceans, and living things. Evaporation changes liquid water into vapour, while transpiration releases water vapour from plants. Together these processes move water from surfaces and vegetation into the air."
+        },
+        {
+          "pageNumber": 2,
+          "text": "Water vapour cools and condenses into droplets that form clouds. Precipitation returns water to Earth's surface as rain, snow, sleet, or hail. Some water infiltrates soil, some flows over land into streams, and some eventually reaches lakes and oceans."
         }
       ]
     }
   ],
   "queries": [
-    {
-      "queryId": "q-orchid-light",
-      "query": "What kind of light should an indoor orchid receive?",
-      "relevantDocumentIds": ["orchid-care"]
-    },
-    {
-      "queryId": "q-rain-drinking",
-      "query": "Can roof-collected rainwater be assumed safe to drink?",
-      "relevantDocumentIds": ["rainwater"]
-    },
-    {
-      "queryId": "q-compost-ratio",
-      "query": "What starting ratio of brown to green material is recommended for compost?",
-      "relevantDocumentIds": ["compost"]
-    },
-    {
-      "queryId": "q-rover-relay",
-      "query": "How does a Mars rover send observations back to Earth?",
-      "relevantDocumentIds": ["mars-rover"]
-    }
+    {"queryId":"q01","query":"How much direct sun should container tomatoes receive?","category":"direct","relevantDocumentIds":["urban-gardening"],"supportingReferences":[{"documentId":"urban-gardening","pageNumbers":[1],"passage":"tomatoes and peppers where they receive at least six hours of direct sun"}]},
+    {"queryId":"q02","query":"What should I check before watering a container vegetable?","category":"direct","relevantDocumentIds":["urban-gardening"],"supportingReferences":[{"documentId":"urban-gardening","pageNumbers":[1],"passage":"Water when the top few centimetres of mix feel dry"}]},
+    {"queryId":"q03","query":"What is a useful minimum pot size for one full-sized tomato?","category":"direct","relevantDocumentIds":["urban-gardening"],"supportingReferences":[{"documentId":"urban-gardening","pageNumbers":[2],"passage":"A 20-litre container is a useful minimum for one full-sized tomato plant"}]},
+    {"queryId":"q04","query":"Should collected roof water be treated as safe drinking water?","category":"direct","relevantDocumentIds":["rainwater"],"supportingReferences":[{"documentId":"rainwater","pageNumbers":[1],"passage":"Roof-collected water is suitable for ornamental plants but should not be assumed safe to drink"}]},
+    {"queryId":"q05","query":"What does a first-flush diverter do?","category":"direct","relevantDocumentIds":["rainwater"],"supportingReferences":[{"documentId":"rainwater","pageNumbers":[2],"passage":"sends the initial roof runoff away from the storage barrel"}]},
+    {"queryId":"q06","query":"Where should a rain barrel overflow hose direct water?","category":"direct","relevantDocumentIds":["rainwater"],"supportingReferences":[{"documentId":"rainwater","pageNumbers":[1],"passage":"direct its overflow hose away from building foundations"}]},
+    {"queryId":"q07","query":"What brown-to-green ratio is a practical starting point for compost?","category":"direct","relevantDocumentIds":["compost"],"supportingReferences":[{"documentId":"compost","pageNumbers":[1],"passage":"about two parts browns to one part greens by volume"}]},
+    {"queryId":"q08","query":"Name two brown materials suitable for a backyard compost pile.","category":"direct","relevantDocumentIds":["compost"],"supportingReferences":[{"documentId":"compost","pageNumbers":[1],"passage":"dry leaves and shredded cardboard are browns"}]},
+    {"queryId":"q09","query":"What should I add if compost becomes soggy or smells sour?","category":"direct","relevantDocumentIds":["compost"],"supportingReferences":[{"documentId":"compost","pageNumbers":[2],"passage":"mix in dry browns"}]},
+    {"queryId":"q10","query":"How can a programmable thermostat save energy?","category":"direct","relevantDocumentIds":["home-energy"],"supportingReferences":[{"documentId":"home-energy","pageNumbers":[1],"passage":"reduce heating and cooling when a home is empty or residents are asleep"}]},
+    {"queryId":"q11","query":"What is one way to reduce drafts around a door or window?","category":"direct","relevantDocumentIds":["home-energy"],"supportingReferences":[{"documentId":"home-energy","pageNumbers":[1],"passage":"Seal gaps around doors and windows with suitable weatherstripping"}]},
+    {"queryId":"q12","query":"Which lamp type uses less electricity than an incandescent for similar light output?","category":"direct","relevantDocumentIds":["home-energy"],"supportingReferences":[{"documentId":"home-energy","pageNumbers":[2],"passage":"LED lamps use less electricity than incandescent lamps for similar light output"}]},
+    {"queryId":"q13","query":"What tire pressure should I use on my bicycle?","category":"direct","relevantDocumentIds":["bicycle-maintenance"],"supportingReferences":[{"documentId":"bicycle-maintenance","pageNumbers":[1],"passage":"within the pressure range printed on the tire sidewall"}]},
+    {"queryId":"q14","query":"What should I do if a bicycle brake cable is frayed?","category":"direct","relevantDocumentIds":["bicycle-maintenance"],"supportingReferences":[{"documentId":"bicycle-maintenance","pageNumbers":[1],"passage":"Do not ride if a brake cable is frayed"}]},
+    {"queryId":"q15","query":"How should excess lubricant be handled after oiling a bicycle chain?","category":"direct","relevantDocumentIds":["bicycle-maintenance"],"supportingReferences":[{"documentId":"bicycle-maintenance","pageNumbers":[2],"passage":"Wipe away excess lubricant so it does not collect grit"}]},
+    {"queryId":"q16","query":"How do Mars rovers send selected observations back to Earth?","category":"direct","relevantDocumentIds":["mars-rovers"],"supportingReferences":[{"documentId":"mars-rovers","pageNumbers":[2],"passage":"sends selected data through relay orbiters to Earth"}]},
+    {"queryId":"q17","query":"Which instruments do Mars rovers use to study rocks and soil?","category":"direct","relevantDocumentIds":["mars-rovers"],"supportingReferences":[{"documentId":"mars-rovers","pageNumbers":[1],"passage":"cameras and spectrometers to study rocks and soil"}]},
+    {"queryId":"q18","query":"What do scientists investigate using mineral patterns from Mars?","category":"direct","relevantDocumentIds":["mars-rovers"],"supportingReferences":[{"documentId":"mars-rovers","pageNumbers":[1],"passage":"whether ancient environments could have supported microbial life"}]},
+    {"queryId":"q19","query":"Name two types of coastal wetland in the sample guide.","category":"direct","relevantDocumentIds":["coastal-wetlands"],"supportingReferences":[{"documentId":"coastal-wetlands","pageNumbers":[1],"passage":"salt marshes and mangrove forests"}]},
+    {"queryId":"q20","query":"What do wetland plants do to some incoming water and sediment?","category":"direct","relevantDocumentIds":["coastal-wetlands"],"supportingReferences":[{"documentId":"coastal-wetlands","pageNumbers":[1],"passage":"slow some incoming water and trap sediment"}]},
+    {"queryId":"q21","query":"Name two things wetland restoration monitoring should record.","category":"direct","relevantDocumentIds":["coastal-wetlands"],"supportingReferences":[{"documentId":"coastal-wetlands","pageNumbers":[2],"passage":"record water levels, plant survival, and changes in sediment"}]},
+    {"queryId":"q22","query":"How can a pollinator garden provide flowers throughout the growing season?","category":"direct","relevantDocumentIds":["pollinator-gardens"],"supportingReferences":[{"documentId":"pollinator-gardens","pageNumbers":[1],"passage":"offering a sequence of flowering plants across the growing season"}]},
+    {"queryId":"q23","query":"What can make a shallow garden water source safer for insects?","category":"direct","relevantDocumentIds":["pollinator-gardens"],"supportingReferences":[{"documentId":"pollinator-gardens","pageNumbers":[1],"passage":"A shallow water source with landing stones"}]},
+    {"queryId":"q24","query":"When should broad-spectrum pesticide use be avoided in a pollinator garden?","category":"direct","relevantDocumentIds":["pollinator-gardens"],"supportingReferences":[{"documentId":"pollinator-gardens","pageNumbers":[2],"passage":"while flowers are open and pollinators are active"}]},
+    {"queryId":"q25","query":"What is the recommended maximum refrigerator temperature in the sample notes?","category":"direct","relevantDocumentIds":["food-storage"],"supportingReferences":[{"documentId":"food-storage","pageNumbers":[1],"passage":"at or below 4 degrees Celsius"}]},
+    {"queryId":"q26","query":"Where should raw meat be stored in a refrigerator?","category":"direct","relevantDocumentIds":["food-storage"],"supportingReferences":[{"documentId":"food-storage","pageNumbers":[2],"passage":"in a sealed container on a lower refrigerator shelf"}]},
+    {"queryId":"q27","query":"What should someone do when unsure whether perishable food is safe?","category":"direct","relevantDocumentIds":["food-storage"],"supportingReferences":[{"documentId":"food-storage","pageNumbers":[2],"passage":"discard it instead of tasting it"}]},
+    {"queryId":"q28","query":"What type of electricity does a photovoltaic panel produce?","category":"direct","relevantDocumentIds":["solar-basics"],"supportingReferences":[{"documentId":"solar-basics","pageNumbers":[1],"passage":"converts sunlight into direct-current electricity"}]},
+    {"queryId":"q29","query":"What does an inverter do in a household solar system?","category":"direct","relevantDocumentIds":["solar-basics"],"supportingReferences":[{"documentId":"solar-basics","pageNumbers":[1],"passage":"converts that electricity into alternating current"}]},
+    {"queryId":"q30","query":"What equipment can store solar energy for later use?","category":"direct","relevantDocumentIds":["solar-basics"],"supportingReferences":[{"documentId":"solar-basics","pageNumbers":[2],"passage":"A battery can store some generated energy for later use"}]},
+    {"queryId":"q31","query":"What bedroom conditions can support sleep?","category":"direct","relevantDocumentIds":["sleep-habits"],"supportingReferences":[{"documentId":"sleep-habits","pageNumbers":[1],"passage":"A quiet, dark, and comfortably cool bedroom can support sleep"}]},
+    {"queryId":"q32","query":"What may evening bright light do to winding down for sleep?","category":"direct","relevantDocumentIds":["sleep-habits"],"supportingReferences":[{"documentId":"sleep-habits","pageNumbers":[1],"passage":"may make it harder for some people to wind down"}]},
+    {"queryId":"q33","query":"Who should be consulted about persistent sleep difficulty?","category":"direct","relevantDocumentIds":["sleep-habits"],"supportingReferences":[{"documentId":"sleep-habits","pageNumbers":[2],"passage":"discussed with a qualified health professional"}]},
+    {"queryId":"q34","query":"What is the difference between evaporation and transpiration in the water cycle?","category":"direct","relevantDocumentIds":["water-cycle"],"supportingReferences":[{"documentId":"water-cycle","pageNumbers":[1],"passage":"Evaporation changes liquid water into vapour, while transpiration releases water vapour from plants"}]},
+    {"queryId":"q35","query":"How are clouds formed according to the water-cycle notes?","category":"direct","relevantDocumentIds":["water-cycle"],"supportingReferences":[{"documentId":"water-cycle","pageNumbers":[2],"passage":"Water vapour cools and condenses into droplets that form clouds"}]},
+    {"queryId":"q36","query":"Name two ways water can move after it reaches the land surface.","category":"direct","relevantDocumentIds":["water-cycle"],"supportingReferences":[{"documentId":"water-cycle","pageNumbers":[2],"passage":"Some water infiltrates soil, some flows over land into streams"}]},
+    {"queryId":"q37","query":"Which guide warns against drinking roof runoff, and what compost brown-to-green balance is recommended?","category":"multi-document","relevantDocumentIds":["rainwater","compost"],"supportingReferences":[{"documentId":"rainwater","pageNumbers":[1],"passage":"should not be assumed safe to drink"},{"documentId":"compost","pageNumbers":[1],"passage":"two parts browns to one part greens"}]},
+    {"queryId":"q38","query":"How should a soggy compost pile be corrected, and how should excess bicycle-chain lubricant be removed?","category":"multi-document","relevantDocumentIds":["compost","bicycle-maintenance"],"supportingReferences":[{"documentId":"compost","pageNumbers":[2],"passage":"If it smells sour or becomes soggy, mix in dry browns"},{"documentId":"bicycle-maintenance","pageNumbers":[2],"passage":"Wipe away excess lubricant so it does not collect grit"}]},
+    {"queryId":"q39","query":"How can thermostat scheduling reduce home energy demand, and what does a solar inverter convert?","category":"multi-document","relevantDocumentIds":["home-energy","solar-basics"],"supportingReferences":[{"documentId":"home-energy","pageNumbers":[1],"passage":"reduce heating and cooling when a home is empty or residents are asleep"},{"documentId":"solar-basics","pageNumbers":[1],"passage":"An inverter converts that electricity into alternating current"}]},
+    {"queryId":"q40","query":"How do Mars rovers relay data to Earth, and what should wetland restoration monitoring record?","category":"multi-document","relevantDocumentIds":["mars-rovers","coastal-wetlands"],"supportingReferences":[{"documentId":"mars-rovers","pageNumbers":[2],"passage":"sends selected data through relay orbiters to Earth"},{"documentId":"coastal-wetlands","pageNumbers":[2],"passage":"record water levels, plant survival, and changes in sediment"}]},
+    {"queryId":"q41","query":"What do wetland plants do to incoming water, and how can a pollinator garden offer flowers across the season?","category":"multi-document","relevantDocumentIds":["coastal-wetlands","pollinator-gardens"],"supportingReferences":[{"documentId":"coastal-wetlands","pageNumbers":[1],"passage":"Wetland plants slow some incoming water and trap sediment"},{"documentId":"pollinator-gardens","pageNumbers":[1],"passage":"sequence of flowering plants across the growing season"}]},
+    {"queryId":"q42","query":"How do the food-storage and rain-barrel guides prevent raw-meat drips and runoff damage?","category":"multi-document","relevantDocumentIds":["food-storage","rainwater"],"supportingReferences":[{"documentId":"food-storage","pageNumbers":[2],"passage":"on a lower refrigerator shelf so it cannot drip"},{"documentId":"rainwater","pageNumbers":[1],"passage":"direct its overflow hose away from building foundations"}]},
+    {"queryId":"q43","query":"What refrigerator temperature is recommended, and what bedroom conditions can support sleep?","category":"multi-document","relevantDocumentIds":["food-storage","sleep-habits"],"supportingReferences":[{"documentId":"food-storage","pageNumbers":[1],"passage":"at or below 4 degrees Celsius"},{"documentId":"sleep-habits","pageNumbers":[1],"passage":"A quiet, dark, and comfortably cool bedroom can support sleep"}]},
+    {"queryId":"q44","query":"How does a solar inverter prepare electricity for household circuits, and which lamps use less electricity?","category":"multi-document","relevantDocumentIds":["solar-basics","home-energy"],"supportingReferences":[{"documentId":"solar-basics","pageNumbers":[1],"passage":"An inverter converts that electricity into alternating current"},{"documentId":"home-energy","pageNumbers":[2],"passage":"LED lamps use less electricity than incandescent lamps"}]},
+    {"queryId":"q45","query":"What returns water to Earth's surface, and how do Mars rovers send selected data back?","category":"multi-document","relevantDocumentIds":["water-cycle","mars-rovers"],"supportingReferences":[{"documentId":"water-cycle","pageNumbers":[2],"passage":"Precipitation returns water to Earth's surface"},{"documentId":"mars-rovers","pageNumbers":[2],"passage":"sends selected data through relay orbiters to Earth"}]},
+    {"queryId":"q46","query":"What exact brand of fertilizer is recommended for tomato containers?","category":"unanswerable","relevantDocumentIds":[],"supportingReferences":[]},
+    {"queryId":"q47","query":"What is the rain barrel's exact storage capacity in litres?","category":"unanswerable","relevantDocumentIds":[],"supportingReferences":[]},
+    {"queryId":"q48","query":"What specific temperature should compost reach before it is considered safe?","category":"unanswerable","relevantDocumentIds":[],"supportingReferences":[]},
+    {"queryId":"q49","query":"What make and model of bicycle is used in the maintenance instructions?","category":"unanswerable","relevantDocumentIds":[],"supportingReferences":[]},
+    {"queryId":"q50","query":"On what date did the Mars rover described here launch?","category":"unanswerable","relevantDocumentIds":[],"supportingReferences":[]},
+    {"queryId":"q51","query":"What is the exact monthly electricity bill reduction from installing a programmable thermostat?","category":"unanswerable","relevantDocumentIds":[],"supportingReferences":[]},
+    {"queryId":"q52","query":"How many years will the particular solar battery in the notes last?","category":"unanswerable","relevantDocumentIds":[],"supportingReferences":[]},
+    {"queryId":"q53","query":"Which named native bee species nests in the pollinator garden?","category":"unanswerable","relevantDocumentIds":[],"supportingReferences":[]},
+    {"queryId":"q54","query":"What is the exact safe storage duration in days for every leftover?","category":"unanswerable","relevantDocumentIds":[],"supportingReferences":[]},
+    {"queryId":"q55","query":"How many millimetres of rain fall annually at the wetland restoration site?","category":"unanswerable","relevantDocumentIds":[],"supportingReferences":[]}
   ]
 }

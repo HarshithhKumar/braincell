@@ -1,6 +1,10 @@
 import { HumanMessage, SystemMessage } from "@langchain/core/messages"
 import { ragConfig } from "../config/rag.js"
-import { buildContextAndSources, emptyRetrievalAnswer } from "./sources.js"
+import {
+    buildContextAndSources,
+    emptyRetrievalAnswer,
+    validateCitationMarkers
+} from "./sources.js"
 
 export const answerFromDocuments=async (query,candidates,{
     getModel,
@@ -29,7 +33,7 @@ Use concise Markdown.`),
     const answer=typeof response.content==="string"
         ? response.content
         : JSON.stringify(response.content)
-    return {answer,sources}
+    return validateCitationMarkers(answer,sources)
 }
 
 export { emptyRetrievalAnswer }

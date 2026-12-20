@@ -7,7 +7,9 @@
     "dev": "nodemon index.js",
     "start": "node index.js",
     "test": "node --test",
-    "evaluate:rag": "node scripts/evaluate-rag.js"
+    "evaluate:rag": "node scripts/evaluate-rag.js",
+    "test:integration": "node --test tests/integration/rag.integration.js",
+    "test:integration:gemini": "node scripts/gemini-embedding-smoke.js"
   },
   "keywords": [],
   "author": "",
