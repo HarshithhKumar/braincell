@@ -14,7 +14,7 @@ Braincell is a browser-based AI workspace with a React frontend, an Express API 
 | Live Gemini/Qdrant/MongoDB benchmark | Not run; dedicated evaluation database and Qdrant collection were not configured |
 | Live provider/deployment test | Not performed |
 | LLM faithfulness evaluation | Not measured |
-| GitHub Actions | CI workflow is defined; this README does not claim a remote run is green |
+| GitHub Actions | CI workflow is defined; remote status is checked per commit in Actions |
 | Phase 2–5 agent suite | Not implemented or claimed |
 
 Test and benchmark evidence and limitations are documented in [test strategy](docs/testing/test-strategy.md), [integration results](docs/testing/integration-results.md), and [benchmark methodology](docs/benchmarks/performance-comparison.md).
@@ -231,7 +231,7 @@ The [GitHub Actions workflow](.github/workflows/ci.yml) runs agent unit tests, t
 - Internal services rely on the gateway trust boundary for user identity; deployments must keep their ports private.
 - Potential follow-up: measure live provider-backed RAG in isolated infrastructure, add broader API/UI end-to-end coverage, and extend operational health/observability. These are roadmap items, not completed features.
 
-The repository does not claim an additional Phase 2–5 agent suite. See the [draft v2.0.0 release notes](docs/release-notes-v2.0.0.md) and [demo script](docs/demo/demo-script.md).
+The repository does not claim an additional Phase 2–5 agent suite. See the [v2.0.0 release notes](docs/release-notes-v2.0.0.md) and [demo script](docs/demo/demo-script.md).
 
 No product screenshots have been added yet; see the [genuine screenshot checklist](docs/screenshots/README.md).
 
