@@ -59,7 +59,7 @@ function MessageList() {
 
         {messages?.map((msg,i)=>(
             <div key={msg?._id || `${msg?.role}-${i}`}>
-               <MessageBubble role={msg?.role} content={msg?.content} images={msg.images || []} /> 
+               <MessageBubble role={msg?.role} content={msg?.content} images={msg.images || []} sources={msg.sources || []} />
             </div>
         ))}
 

@@ -2,4 +2,53 @@ services:
   redis:
     image: redis
     ports:
-      - 6379:6379
+      - 127.0.0.1:6379:6379
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+  mongodb:
+    image: mongo:8.0
+    ports:
+      - 127.0.0.1:27017:27017
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  qdrant:
+    image: qdrant/qdrant:v1.18.3
+    ports:
+      - 127.0.0.1:6333:6333
+      - 127.0.0.1:6334:6334
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |
+          for table in /proc/net/tcp /proc/net/tcp6; do
+            [ -r "$$table" ] || continue
+            while read -r slot local_addr remote_addr state rest; do
+              [ "$${local_addr##*:}" = "18BD" ] && [ "$$state" = "0A" ] && exit 0
+            done < "$$table"
+          done
+          exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 15
+      start_period: 10s
+
+volumes:
+  redis_data:
+  mongodb_data:
+  qdrant_data:

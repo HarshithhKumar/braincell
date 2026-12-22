@@ -50,7 +50,7 @@ export const updateConversation=async (req,res) => {
 
 export const saveMessage=async (req,res) => {
     try {
-        const {conversationId,role,content,images,artifacts}=req.body
+        const {conversationId,role,content,images,artifacts,sources}=req.body
         const userId=req.headers["x-user-id"]
         const conversation=await Conversation.exists({_id:conversationId,userId})
         if(!conversation){
@@ -61,11 +61,13 @@ export const saveMessage=async (req,res) => {
             content,
             role,
             images,
-            artifacts
+            artifacts,
+            sources
         })
         return res.status(200).json(message)
     } catch (error) {
-        return res.status(500).json({message:`save message error ${error}`})
+        console.error("save message error",error)
+        return res.status(500).json({message:"Unable to save message"})
     }
 }
 

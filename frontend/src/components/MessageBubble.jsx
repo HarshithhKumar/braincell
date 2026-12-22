@@ -4,11 +4,12 @@ import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism'
-function MessageBubble({ role, content = "", images = [] }) {
+function MessageBubble({ role, content = "", images = [], sources = [] }) {
   const isUser = role === "user"
   const [lightBox, setLightBox] = useState(null)
   const [copiedCode, setCopiedCode] = useState("")
   const [copiedMessage, setCopiedMessage] = useState(false)
+  const [expandedSource,setExpandedSource]=useState(null)
 
   const copyCode = async (code) => {
     await navigator.clipboard.writeText(code)
@@ -190,6 +191,30 @@ function MessageBubble({ role, content = "", images = [] }) {
         >
           {content}
         </Markdown>
+        {!isUser && sources.length>0 && (
+          <div className="mt-3 border-t border-white/[0.08] pt-2">
+            <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Sources</p>
+            <div className="flex flex-wrap gap-1.5">
+              {sources.map((source,index)=>(
+                <button
+                  key={`${source.documentId}-${source.citationId || index}`}
+                  type="button"
+                  aria-expanded={expandedSource===index}
+                  onClick={()=>setExpandedSource(expandedSource===index ? null : index)}
+                  className="rounded-md border border-violet-300/15 bg-violet-300/[0.06] px-2 py-1 text-left text-[10px] text-violet-200 hover:bg-violet-300/[0.12]"
+                >
+                  [{source.citationId || index+1}] {source.filename} · Page{source.pageNumbers?.length===1 ? "" : "s"} {source.pageNumbers?.join(", ")}
+                </button>
+              ))}
+            </div>
+            {sources.map((source,index)=>expandedSource===index && (
+              <blockquote key={`${source.documentId}-passage`} className="mt-2 rounded-lg border-l-2 border-violet-400/50 bg-white/[0.035] px-3 py-2 text-xs text-slate-400">
+                <p className="mb-1 text-[10px] text-slate-500">{source.filename} · Page{source.pageNumbers?.length===1 ? "" : "s"} {source.pageNumbers?.join(", ")}</p>
+                {source.passage}
+              </blockquote>
+            ))}
+          </div>
+        )}
         {!isUser && content && (
           <button
             onClick={copyMessage}

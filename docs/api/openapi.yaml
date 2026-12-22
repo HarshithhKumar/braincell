@@ -1,0 +1,384 @@
+openapi: 3.1.0
+info:
+  title: Braincell Document Knowledge Base API
+  version: 2.0.0
+  description: >-
+    Browser-facing persistent document endpoints served by the Braincell API
+    gateway. These operations require a valid session cookie. The gateway
+    derives the user identity from that session and forwards it to the private
+    agent service; clients must not supply x-user-id.
+servers:
+  - url: http://localhost:8000
+    description: Local gateway
+tags:
+  - name: Documents
+    description: User-scoped persistent PDF knowledge base
+security:
+  - sessionCookie: []
+paths:
+  /api/agent/documents:
+    post:
+      operationId: uploadDocuments
+      tags: [Documents]
+      summary: Upload and index one or more PDFs
+      description: >-
+        Multipart field files may be repeated for multiple PDFs (five files
+        maximum by default). Each file must have application/pdf content and
+        be no larger than 20 MiB. The PDF signature is checked during
+        ingestion. chunkingStrategy defaults to fixed. Partial success returns
+        HTTP 207 with both indexed documents and per-file errors. Guest
+        sessions are accepted subject to the gateway daily limit and the
+        agent per-user rate limit.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [files]
+              properties:
+                files:
+                  type: array
+                  minItems: 1
+                  maxItems: 5
+                  description: Repeat the files field for each PDF.
+                  items:
+                    type: string
+                    format: binary
+                chunkingStrategy:
+                  $ref: "#/components/schemas/ChunkingStrategy"
+            encoding:
+              files:
+                contentType: application/pdf
+      responses:
+        "201":
+          description: All submitted PDFs were indexed or were already indexed for this user.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadResult"
+        "207":
+          description: At least one PDF was indexed and at least one failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UploadResult"
+        "400":
+          description: Missing files, invalid chunking strategy, invalid PDF, or unsupported file.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorOrUploadFailure"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          description: A matching document is already being processed or cleaned up.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorOrUploadFailure"
+        "413":
+          description: A file exceeds 20 MiB or the gateway request-body limit.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: The PDF contains no readable pages or text.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorOrUploadFailure"
+        "429":
+          description: Gateway guest daily or agent per-user upload limit reached.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorOrUploadFailure"
+        "502":
+          description: No submitted PDF could be indexed due to a processing or provider failure.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorOrUploadFailure"
+        "500":
+          $ref: "#/components/responses/InternalError"
+    get:
+      operationId: listDocuments
+      tags: [Documents]
+      summary: List the current user's documents
+      description: Results are scoped to the identity in the validated session and sorted newest first.
+      responses:
+        "200":
+          description: User-owned document records.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DocumentRecord"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "502":
+          description: The document list could not be loaded.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /api/agent/documents/{documentId}:
+    delete:
+      operationId: deleteDocument
+      tags: [Documents]
+      summary: Delete one user-owned document
+      description: Removes the document record, MongoDB chunks, and Qdrant vectors. A document not owned by the caller is reported as not found.
+      parameters:
+        - name: documentId
+          in: path
+          required: true
+          description: The documentId returned by upload or list.
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Document deletion completed.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [documentId]
+                properties:
+                  documentId:
+                    type: string
+                    format: uuid
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          description: The document does not exist for the current user.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Document status changed during deletion; retry after cleanup.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "502":
+          description: Document cleanup failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /api/agent/documents/query:
+    post:
+      operationId: queryDocuments
+      tags: [Documents]
+      summary: Ask a question about the current user's document library
+      description: >-
+        Retrieves user-scoped dense and MongoDB text-search candidates, fuses
+        and reranks them, and returns a grounded answer with validated source
+        metadata. The answer may be the explicit insufficient-evidence
+        response when no usable source is available.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [query]
+              properties:
+                query:
+                  type: string
+                  minLength: 1
+                  maxLength: 4000
+                  example: Which two documents describe ways to reduce household energy use?
+      responses:
+        "200":
+          description: Answer and validated cited source passages.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/QueryResult"
+        "400":
+          description: Query is empty or longer than 4,000 characters.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        "502":
+          description: Retrieval or answer generation failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          $ref: "#/components/responses/InternalError"
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: session
+      description: >-
+        HttpOnly session cookie established through the gateway's guest
+        bootstrap or Firebase login flow. Do not send an x-user-id header from
+        browser clients.
+  responses:
+    Unauthorized:
+      description: Missing or expired session.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    TooManyRequests:
+      description: Guest daily or agent per-user rate limit reached.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    InternalError:
+      description: An unexpected server error.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    ChunkingStrategy:
+      type: string
+      enum: [fixed, semantic]
+      default: fixed
+    DocumentRecord:
+      type: object
+      required:
+        - documentId
+        - filename
+        - contentHash
+        - pageCount
+        - chunkCount
+        - chunkingStrategy
+        - processingStatus
+        - createdAt
+        - updatedAt
+      properties:
+        documentId:
+          type: string
+          format: uuid
+        filename:
+          type: string
+        contentHash:
+          type: string
+          description: SHA-256 hash used for per-user duplicate detection.
+        pageCount:
+          type: integer
+          minimum: 0
+        chunkCount:
+          type: integer
+          minimum: 0
+        chunkingStrategy:
+          $ref: "#/components/schemas/ChunkingStrategy"
+        processingStatus:
+          type: string
+          enum: [processing, recovering, ready, failed, deleting]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      additionalProperties: true
+    UploadedDocument:
+      type: object
+      required: [document, duplicate]
+      properties:
+        document:
+          $ref: "#/components/schemas/DocumentRecord"
+        duplicate:
+          type: boolean
+    UploadError:
+      type: object
+      required: [filename, message, status]
+      properties:
+        filename:
+          type: string
+        message:
+          type: string
+        status:
+          type: integer
+    UploadResult:
+      type: object
+      required: [documents, errors]
+      properties:
+        documents:
+          type: array
+          items:
+            $ref: "#/components/schemas/UploadedDocument"
+        errors:
+          type: array
+          items:
+            $ref: "#/components/schemas/UploadError"
+    UploadFailure:
+      type: object
+      required: [message, errors]
+      properties:
+        message:
+          type: string
+        errors:
+          type: array
+          items:
+            $ref: "#/components/schemas/UploadError"
+    ErrorOrUploadFailure:
+      oneOf:
+        - $ref: "#/components/schemas/Error"
+        - $ref: "#/components/schemas/UploadFailure"
+    Source:
+      type: object
+      required: [citationId, documentId, filename, pageNumbers, passage]
+      properties:
+        citationId:
+          type: string
+          description: Numeric source identifier cited in the answer.
+        documentId:
+          type: string
+          format: uuid
+        filename:
+          type: string
+        pageNumbers:
+          type: array
+          items:
+            type: integer
+            minimum: 1
+        passage:
+          type: string
+    QueryResult:
+      type: object
+      required: [answer, sources, retrievalCount]
+      properties:
+        answer:
+          type: string
+        sources:
+          type: array
+          items:
+            $ref: "#/components/schemas/Source"
+        retrievalCount:
+          type: integer
+          minimum: 0
+    Error:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string

@@ -1,10 +1,15 @@
 import { QdrantVectorStore } from "@langchain/qdrant";
 import { embeddings } from "./embeddings.js";
+import { ragConfig } from "./rag.js"
 import dotenv from "dotenv"
 dotenv.config()
-export const vectorStore = async (docs, collectionName) => {
-    return await QdrantVectorStore.fromDocuments(docs, embeddings, {
+
+const qdrantConfig=()=>({
         url: process.env.QDRANT_URL,
-        collectionName
-    });
+        apiKey:process.env.QDRANT_API_KEY,
+        collectionName:ragConfig.collectionName
+})
+
+export const getVectorStore=async ()=>{
+    return QdrantVectorStore.fromExistingCollection(embeddings,qdrantConfig())
 }
