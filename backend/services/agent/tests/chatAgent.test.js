@@ -3,7 +3,6 @@ import assert from "node:assert/strict"
 import { ConversationHistoryError } from "../utils/getMessages.js"
 
 process.env.GROQ_API_KEY ||= "test-key"
-process.env.GOOGLE_API_KEY ||= "test-key"
 process.env.OPENROUTER_API_KEY ||= "test-key"
 process.env.REDIS_URL ||= "redis://127.0.0.1:6379"
 

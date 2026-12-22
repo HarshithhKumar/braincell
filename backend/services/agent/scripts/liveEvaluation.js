@@ -168,7 +168,8 @@ export const evaluateLive=async (dataset)=>{
 
     const qdrantUrl=new URL(process.env.QDRANT_URL)
     const embeddings=new GoogleGenerativeAIEmbeddings({
-        model:"gemini-embedding-001"
+        model:"gemini-embedding-001",
+        apiKey:process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY
     })
     const runId=randomUUID().replace(/-/g,"")
     let connection
