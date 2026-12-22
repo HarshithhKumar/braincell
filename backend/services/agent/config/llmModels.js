@@ -3,15 +3,21 @@ dotenv.config()
 import { ChatGroq } from "@langchain/groq"
 import { ChatGoogleGenerativeAI } from "@langchain/google-genai"
 import { ChatOpenRouter } from "@langchain/openrouter";
-const groq=new ChatGroq({
+
+let groq
+let gemini
+let openrouter
+
+const getGroq=()=>groq ||= new ChatGroq({
     model:"openai/gpt-oss-120b"
 })
 
-const gemini=new ChatGoogleGenerativeAI({
-    model:"gemini-2.5-flash"
+const getGemini=()=>gemini ||= new ChatGoogleGenerativeAI({
+    model:"gemini-2.5-flash",
+    apiKey:process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY
 })
 
-const openrouter=new ChatOpenRouter({
+const getOpenRouter=()=>openrouter ||= new ChatOpenRouter({
     model:"deepseek/deepseek-chat",
     temperature:0,
     maxTokens:2500
@@ -21,16 +27,16 @@ const openrouter=new ChatOpenRouter({
 export const getModel=async (agent)=>{
     switch (agent) {
         case "chat":
-            return groq;
+            return getGroq();
         case "search" :    
-           return groq;
+           return getGroq();
         case "coding": 
-           return openrouter; 
+           return getOpenRouter();
         case "imageAnalyzer": 
-           return gemini;   
+           return getGemini();
     
         default:
-            return groq;
+            return getGroq();
     }
 }
 
