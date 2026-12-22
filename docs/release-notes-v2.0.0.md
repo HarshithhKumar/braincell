@@ -18,7 +18,7 @@ Braincell 2.0 adds a persistent, user-scoped PDF knowledge base to the existing 
 
 ## Validation recorded for this draft
 
-- Agent unit suite: 38 passed.
+- Agent unit suite: 39 passed.
 - Chat unit suite: 4 passed.
 - Real local MongoDB/Qdrant RAG integration suite: 4 passed.
 - Offline benchmark: 12 original sample documents, 55 questions, five retrieval configurations.

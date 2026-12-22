@@ -30,6 +30,9 @@ jobs:
           cache: npm
           cache-dependency-path: backend/services/agent/package-lock.json
 
+      - name: Install shared backend dependencies
+        run: npm ci --prefix ../..
+
       - name: Install dependencies
         run: npm ci
 
