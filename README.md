@@ -1,6 +1,8 @@
 # Braincell 2.0
 
-Braincell is a browser-based AI workspace with a React frontend, an Express API gateway, and separate authentication, chat, agent, and billing services. The current `v2.0-development` branch includes a persistent, user-scoped PDF knowledge base alongside the existing chat and AI workflows.
+Braincell is a browser-based AI workspace with a React frontend, an Express API gateway, and separate authentication, chat, agent, and billing services. **Braincell v2.0.0 is released.** This release adds a persistent, user-scoped PDF knowledge base and production-oriented RAG engineering evidence alongside the existing chat and AI workflows.
+
+[![GitHub release](https://img.shields.io/github/v/release/HarshithhKumar/braincell?label=Latest%20release)](https://github.com/HarshithhKumar/braincell/releases/tag/v2.0.0) [![CI](https://github.com/HarshithhKumar/braincell/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HarshithhKumar/braincell/actions/workflows/ci.yml)
 
 ## Implementation status
 
@@ -8,16 +10,16 @@ Braincell is a browser-based AI workspace with a React frontend, an Express API 
 |---|---|
 | Workspace, sign-in/guest sessions, chat history, and existing AI workflows | Implemented |
 | Multi-PDF knowledge base, fixed/semantic chunking, MongoDB and Qdrant indexing, hybrid retrieval, citations, and deletion | Implemented |
-| Agent/chat unit tests | Locally tested |
-| MongoDB/Qdrant integration tests | Locally tested against Docker services; 4/4 passed |
+| Agent/chat unit tests | 39 Agent and 4 Chat tests passed locally; main CI passed |
+| MongoDB/Qdrant integration tests | 4/4 passed locally and in main CI |
 | Offline RAG benchmark | Locally measured using deterministic proxies; results below |
 | Live Gemini/Qdrant/MongoDB benchmark | Not run; dedicated evaluation database and Qdrant collection were not configured |
 | Live provider/deployment test | Not performed |
 | LLM faithfulness evaluation | Not measured |
-| GitHub Actions | CI workflow is defined; remote status is checked per commit in Actions |
+| GitHub Actions | All 4 CI jobs passed on the v2.0.0 main release commit |
 | Phase 2–5 agent suite | Not implemented or claimed |
 
-Test and benchmark evidence and limitations are documented in [test strategy](docs/testing/test-strategy.md), [integration results](docs/testing/integration-results.md), and [benchmark methodology](docs/benchmarks/performance-comparison.md).
+The v2.0.0 release was published from the merged `main` branch after PR #6 passed all four GitHub Actions jobs. The CI run is [available here](https://github.com/HarshithhKumar/braincell/actions/runs/51094240064). Test and benchmark evidence and limitations are documented in [test strategy](docs/testing/test-strategy.md), [integration results](docs/testing/integration-results.md), and [benchmark methodology](docs/benchmarks/performance-comparison.md).
 
 ## Features
 
@@ -221,7 +223,7 @@ All five configurations had a **100% unanswerable false-positive rate** in this 
 
 ## CI
 
-The [GitHub Actions workflow](.github/workflows/ci.yml) runs agent unit tests, the offline benchmark and JavaScript syntax checks; chat unit tests; real MongoDB/Qdrant integration tests with isolated resources; and frontend lint/build. It runs on pushes to `v2.0-development` and `main`, and pull requests targeting `main`. The existence of this workflow is not evidence that a particular remote run passed—check the Actions tab for current run status.
+The [GitHub Actions workflow](.github/workflows/ci.yml) runs agent unit tests, the offline benchmark and JavaScript syntax checks; chat unit tests; real MongoDB/Qdrant integration tests with isolated resources; and frontend lint/build. It runs on pushes to `v2.0-development` and `main`, and pull requests targeting `main`. All four jobs passed on the merged v2.0.0 release commit; see the [post-merge Actions run](https://github.com/HarshithhKumar/braincell/actions/runs/51094240064) for the recorded result.
 
 ## Limitations and roadmap
 
