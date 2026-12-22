@@ -35,6 +35,6 @@ Braincell 2.0 adds a persistent, user-scoped PDF knowledge base to the existing 
 
 Configure each service from its `.env.example`, supply Firebase Admin credentials securely, and provision MongoDB, Redis, and Qdrant. The local Compose file supplies these infrastructure dependencies but does not start application services. See the [README setup](../README.md) and [OpenAPI document](api/openapi.yaml).
 
-## Not included in this draft
+## Not included
 
 No deployment URL, release artifact, screenshot, video, live-provider benchmark result, or faithfulness evaluation is included.
