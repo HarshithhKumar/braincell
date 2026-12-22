@@ -1,6 +1,4 @@
-# Braincell v2.0.0 — draft release notes
-
-**Status:** Draft only. This release has not been published or tagged.
+# Braincell v2.0.0
 
 ## Summary
 
@@ -22,7 +20,7 @@ Braincell 2.0 adds a persistent, user-scoped PDF knowledge base to the existing 
 - Chat unit suite: 4 passed.
 - Real local MongoDB/Qdrant RAG integration suite: 4 passed.
 - Offline benchmark: 12 original sample documents, 55 questions, five retrieval configurations.
-- No remote GitHub Actions pass is asserted by these notes.
+- GitHub Actions passed all four jobs for commit `24f231985236b723bba1ca986a982aad16f7587c`; the final release PR checks should be verified before publication.
 
 ## Known limitations
 
@@ -39,4 +37,4 @@ Configure each service from its `.env.example`, supply Firebase Admin credential
 
 ## Not included in this draft
 
-No deployment URL, release artifact, screenshot, video, live-provider benchmark result, or published GitHub Actions result is attached.
+No deployment URL, release artifact, screenshot, video, live-provider benchmark result, or faithfulness evaluation is included.
