@@ -14,13 +14,13 @@ Braincell 2.0 adds a persistent, user-scoped PDF knowledge base to the existing 
 - Isolated real MongoDB/Qdrant RAG integration tests and a deterministic offline benchmark.
 - GitHub Actions CI definitions for backend tests, isolated RAG integration, offline evaluation, syntax checks, and frontend lint/build.
 
-## Validation recorded for this draft
+## Validation
 
 - Agent unit suite: 39 passed.
 - Chat unit suite: 4 passed.
 - Real local MongoDB/Qdrant RAG integration suite: 4 passed.
 - Offline benchmark: 12 original sample documents, 55 questions, five retrieval configurations.
-- GitHub Actions passed all four jobs for commit `24f231985236b723bba1ca986a982aad16f7587c`; the final release PR checks should be verified before publication.
+- GitHub Actions passed all four jobs for implementation commit `24f231985236b723bba1ca986a982aad16f7587c`; see the repository Actions history for final PR-head checks.
 
 ## Known limitations
 
